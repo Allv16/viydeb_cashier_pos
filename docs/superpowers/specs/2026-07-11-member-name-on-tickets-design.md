@@ -15,28 +15,44 @@ Three print surfaces, reducing to two code paths:
    reprinted from transaction history (`transaction_detail_page.dart`,
    `overview_List2.dart`). All of these pass a `Reciept` object into
    `recipetTicket()` (`lib/core/utils/bluetooth_printer/reciept_ticket.dart`) — the
-   transaction-detail reprint fetches the *same* `Reciept` shape from
-   `GET /api/transaction/{id}`, so fixing `Reciept` covers checkout and reprint alike.
+   reprint paths fetch the *same* `Reciept` shape from the backend, but via different
+   queries than checkout (see Data source below), so both the Flutter model and two
+   backend queries need fixing for reprint to actually carry member data.
 2. **Refund ticket** — printed at return checkout (`return_payment_pane.dart`) and
    reprinted from history (`return_overview_card.dart`), both via a `Return` object into
    `returnTicket()` (`lib/core/utils/bluetooth_printer/return_ticket.dart`).
 
 ## Data source
 
-Asymmetric between the two paths — this is the main reason the work isn't purely
-client-side:
+Asymmetric between the two paths, and there's an EF Core query gap that affects
+reprints specifically — this is the main reason the work isn't purely client-side:
 
-- **Receipt: no backend change needed.** `Api/DTOs/Transaction/RecieptModelDto.cs`
-  already serializes `Member` (populated from `transaction.Member`) into the JSON
-  returned for both checkout and transaction-detail reads. Flutter's `Reciept` domain
-  model (`lib/features/cashier/domain/reciept.dart`) simply never mapped that field —
-  `TransactionConfirmation` (`lib/features/cashier/domain/transaction_confirmation.dart`)
-  already does the equivalent (`@JsonKey(name: 'member') Member? member`), so this is
-  the same, proven pattern.
-- **Refund: backend change required.** `Api/DTOs/ReturnDTOs/ReturnModelDto.cs` has no
-  member field, and its `FromDomain` doesn't populate one. `Return` navigates to its
-  originating `Transaction`, which optionally has a `Member` — the DTO just needs to
-  expose it.
+- **Receipt at checkout: no backend change needed.** `Api/DTOs/Transaction/RecieptModelDto.cs`
+  already serializes `Member` (populated from `transaction.Member`) into the JSON.
+  `TransactionService.CreateTransaction` calls `transaction.SetMember(member)` and then
+  builds the DTO from that same in-memory object, so `Member` is always populated
+  there. Flutter's `Reciept` domain model (`lib/features/cashier/domain/reciept.dart`)
+  just never mapped the field — `TransactionConfirmation`
+  (`lib/features/cashier/domain/transaction_confirmation.dart`) already does the
+  equivalent (`@JsonKey(name: 'member') Member? member`), so this is the same, proven
+  pattern.
+- **Receipt reprint: backend query fix required.** Transaction-detail reprint
+  (`GET /api/transaction/{id}`, `TransactionService.GetTransactionById`) and the
+  dashboard's "last transaction today" reprint (`TransactionService.GetLastTransactionToday`)
+  both re-query the transaction from the database via
+  `TransactionRepository.GetTransactionByIdWithIncludeAsync` and
+  `TransactionRepository.GetLastTransactionToday` respectively — **neither `.Include()`s
+  `Member`**, so `transaction.Member` silently comes back `null` on every reprint even
+  when a member is attached. Both queries need `.Include(t => t.Member)` added.
+- **Refund: backend DTO field + the same query fix cover it.** `Api/DTOs/ReturnDTOs/ReturnModelDto.cs`
+  has no member field, and its `FromDomain` doesn't populate one. Every Flutter call
+  site that prints a `Return` gets it nested inside a `Reciept.returnData`
+  (`transaction.Return`), never through `ReturnRepository`'s own queries directly — so
+  once `ReturnModelDto.FromDomain` reads `returnModel.Transaction.Member`, and the two
+  `TransactionRepository` queries above include `Member`, EF Core's relationship fixup
+  (same `DbContext`, same query, tracked entities) means `returnModel.Transaction` is
+  already the loaded `transaction` instance with `Member` populated — no separate
+  `ReturnRepository` query changes are needed.
 
 Member linkage is always optional (nullable end to end; "no member" is a normal,
 common state — a walk-in sale).
@@ -48,6 +64,9 @@ common state — a walk-in sale).
 - `Api/DTOs/ReturnDTOs/ReturnModelDto.cs`: add `[JsonPropertyName("member")] public
   MemberModelDto? Member`, populated in `FromDomain` from
   `returnModel.Transaction.Member` (null-safe, same pattern as `RecieptModelDto`).
+- `Infrastructure/Repositories/TransactionRepository.cs`: add `.Include(t => t.Member)`
+  to `GetTransactionByIdWithIncludeAsync` and to `GetLastTransactionToday`, so member
+  data survives a database round-trip on reprint (not just at checkout).
 
 ### Flutter (`viydeb_cashier_pos`)
 
