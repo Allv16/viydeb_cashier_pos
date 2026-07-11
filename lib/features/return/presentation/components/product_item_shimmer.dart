@@ -10,9 +10,9 @@ class ProductItemShimmer extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        TextShimmer(width: 70, height: 19),
+        TextShimmer(width: 120, height: 18),
         verticalMargin2XS(),
-        TextShimmer(width: 150),
+        TextShimmer(width: 90, height: 14),
       ],
     );
   }
