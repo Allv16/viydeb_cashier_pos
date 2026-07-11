@@ -1,5 +1,5 @@
-import 'package:viydeb_cashier_pos/common/texts/text_style.dart';
 import 'package:viydeb_cashier_pos/common/widgets/margins/margins.dart';
+import 'package:viydeb_cashier_pos/core/constant/font_size.dart';
 import 'package:viydeb_cashier_pos/core/constant/padding_constant.dart';
 import 'package:flutter/material.dart';
 
@@ -18,60 +18,60 @@ class ProductItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final metaColor = Theme.of(context).colorScheme.onSurface.withOpacity(.7);
+    final metaStyle = TextStyle(
+      fontSize: FontSize.TEXT_XS,
+      fontWeight: FontWeight.normal,
+      letterSpacing: 0.4,
+      color: metaColor,
+    );
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        labelMediumText(productName),
-        productCategory == null
-            ? bodySmallText(productSku)
-            : Row(
-                children: [
-                  bodySmallText(
-                    productSku,
-                    color: Theme.of(
-                      context,
-                    ).colorScheme.onSurface.withOpacity(.7),
-                  ),
-                  horizontalMargin2XS(),
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: PaddingConstants.PADDING_2XS,
-                    ),
-                    decoration: BoxDecoration(
-                      color: Theme.of(context).colorScheme.primaryContainer,
-                      borderRadius: BorderRadius.circular(4),
-                    ),
-                    child: Text(
-                      productCategory!,
-                      style: Theme.of(context).textTheme.labelSmall!.copyWith(
-                        color: Theme.of(
-                          context,
-                        ).colorScheme.onPrimaryContainer.withOpacity(.7),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+        Text(
+          productName,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: const TextStyle(
+            fontSize: FontSize.TEXT_SMALL,
+            fontWeight: FontWeight.w500,
+            letterSpacing: 0.1,
+          ),
+        ),
         verticalMargin2XS(),
-        Container(
-          padding: const EdgeInsets.symmetric(
-            horizontal: PaddingConstants.PADDING_2XS,
-          ),
-          decoration: BoxDecoration(
-            border: Border.all(
-              color: Theme.of(context).colorScheme.outline,
-              width: .5,
-            ),
-            borderRadius: BorderRadius.circular(4),
-          ),
-          child: Text(
-            productType ?? "-",
-            style: Theme.of(context).textTheme.labelSmall!.copyWith(
-              color: Theme.of(
-                context,
-              ).colorScheme.onPrimaryContainer.withOpacity(.7),
-            ),
-          ),
+        Row(
+          children: [
+            Text(productSku, style: metaStyle),
+            if (productCategory != null) ...[
+              horizontalMargin2XS(),
+              Flexible(
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: PaddingConstants.PADDING_2XS,
+                  ),
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).colorScheme.primary.withOpacity(.15),
+                    borderRadius: BorderRadius.circular(4),
+                  ),
+                  child: Text(
+                    productCategory!,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: FontSize.TEXT_2XS,
+                      fontWeight: FontWeight.w500,
+                      color: Theme.of(context).colorScheme.primary,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+            if (productType != null) ...[
+              horizontalMargin2XS(),
+              Text(productType!, style: metaStyle),
+            ],
+          ],
         ),
       ],
     );
