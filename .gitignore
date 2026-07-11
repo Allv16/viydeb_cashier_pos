@@ -49,3 +49,6 @@ app.*.map.json
 
 # Superpowers brainstorming companion scratch files
 .superpowers/
+
+# Local git worktrees for isolated feature work
+.worktrees/
