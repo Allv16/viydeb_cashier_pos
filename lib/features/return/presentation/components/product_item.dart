@@ -51,7 +51,9 @@ class ProductItem extends StatelessWidget {
                     horizontal: PaddingConstants.PADDING_2XS,
                   ),
                   decoration: BoxDecoration(
-                    color: Theme.of(context).colorScheme.primary.withOpacity(.15),
+                    color: Theme.of(
+                      context,
+                    ).colorScheme.primary.withOpacity(.15),
                     borderRadius: BorderRadius.circular(4),
                   ),
                   child: Text(

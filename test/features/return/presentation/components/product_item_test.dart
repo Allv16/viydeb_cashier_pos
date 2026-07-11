@@ -5,7 +5,9 @@ import 'package:viydeb_cashier_pos/features/return/presentation/components/produ
 void main() {
   Widget wrap(Widget child, {double width = 300}) {
     return MaterialApp(
-      home: Scaffold(body: SizedBox(width: width, child: child)),
+      home: Scaffold(
+        body: SizedBox(width: width, child: child),
+      ),
     );
   }
 

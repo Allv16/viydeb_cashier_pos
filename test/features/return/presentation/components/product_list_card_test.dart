@@ -61,9 +61,7 @@ void main() {
     },
   );
 
-  testWidgets('applies alternating zebra striping across rows', (
-    tester,
-  ) async {
+  testWidgets('applies alternating zebra striping across rows', (tester) async {
     await tester.pumpWidget(wrap());
     await tester.pumpAndSettle();
 
@@ -89,10 +87,7 @@ void main() {
     );
 
     expect((firstRowContainer.decoration as BoxDecoration).color, isNull);
-    expect(
-      (secondRowContainer.decoration as BoxDecoration).color,
-      isNotNull,
-    );
+    expect((secondRowContainer.decoration as BoxDecoration).color, isNotNull);
   });
 
   testWidgets('restyles the column header background to the accent tint', (
@@ -100,7 +95,11 @@ void main() {
   ) async {
     const primary = Colors.blue;
     await tester.pumpWidget(
-      wrap(theme: ThemeData(colorScheme: const ColorScheme.light(primary: primary))),
+      wrap(
+        theme: ThemeData(
+          colorScheme: const ColorScheme.light(primary: primary),
+        ),
+      ),
     );
     await tester.pumpAndSettle();
 

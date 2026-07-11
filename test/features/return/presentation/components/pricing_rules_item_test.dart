@@ -8,9 +8,7 @@ void main() {
 
   Widget wrap(Widget child) {
     return MaterialApp(
-      theme: ThemeData(
-        colorScheme: const ColorScheme.light(primary: primary),
-      ),
+      theme: ThemeData(colorScheme: const ColorScheme.light(primary: primary)),
       home: Scaffold(body: child),
     );
   }

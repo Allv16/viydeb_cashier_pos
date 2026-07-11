@@ -173,7 +173,8 @@ class ProductListCardState extends ConsumerState<ProductListCard> {
                     );
                   },
                   loading: () => ListView.builder(
-                    itemBuilder: (context, index) => _itemShimmer(context, index),
+                    itemBuilder: (context, index) =>
+                        _itemShimmer(context, index),
                   ),
                   data: (response) {
                     // If no error, proceed with the ListView.builder
@@ -266,7 +267,9 @@ class ProductListCardState extends ConsumerState<ProductListCard> {
         ),
         decoration: BoxDecoration(
           color: index.isOdd
-              ? Theme.of(context).colorScheme.surfaceContainerHighest.withOpacity(.4)
+              ? Theme.of(
+                  context,
+                ).colorScheme.surfaceContainerHighest.withOpacity(.4)
               : null,
           border: Border(
             bottom: BorderSide(
@@ -316,7 +319,9 @@ class ProductListCardState extends ConsumerState<ProductListCard> {
         ),
         decoration: BoxDecoration(
           color: index.isOdd
-              ? Theme.of(context).colorScheme.surfaceContainerHighest.withOpacity(.1)
+              ? Theme.of(
+                  context,
+                ).colorScheme.surfaceContainerHighest.withOpacity(.1)
               : null,
           border: Border(
             bottom: BorderSide(
