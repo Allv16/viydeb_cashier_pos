@@ -26,15 +26,13 @@ class PricingRulesItem extends StatelessWidget {
                         shape: BoxShape.circle,
                         color: Theme.of(
                           context,
-                        ).colorScheme.primaryContainer.withOpacity(.6),
+                        ).colorScheme.primary.withOpacity(.15),
                       ),
                       child: Text(
                         pricingRules[i].minimumQuantity.toString(),
                         style: Theme.of(context).textTheme.labelSmall!.copyWith(
                           fontSize: 10,
-                          color: Theme.of(
-                            context,
-                          ).colorScheme.onPrimaryContainer.withOpacity(.6),
+                          color: Theme.of(context).colorScheme.primary,
                         ),
                       ),
                     ),
