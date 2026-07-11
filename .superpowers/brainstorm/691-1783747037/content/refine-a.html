@@ -1,0 +1,61 @@
+<style>
+  .plist-mock { font-family: system-ui, -apple-system, sans-serif; background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  .plist-search { margin: 12px; padding: 8px 12px; background: var(--bg-primary); border: 1px solid var(--border); border-radius: 20px; font-size: 12px; color: var(--text-tertiary); }
+  .plist-head { display:flex; padding: 4px 16px; background: color-mix(in srgb, var(--accent) 8%, transparent); font-size: 10px; letter-spacing: .05em; color: var(--text-secondary); font-weight:600; }
+  .plist-head span:nth-child(1){flex:3} .plist-head span:nth-child(2){flex:1;text-align:center} .plist-head span:nth-child(3){flex:1;text-align:right}
+
+  .a-row { display:flex; align-items:center; padding: 10px 16px; border-bottom: 1px solid var(--border); }
+  .a-name { flex:3; }
+  .a-name b { display:block; font-size: 13px; }
+  .a-name small { color: var(--text-secondary); font-size: 10.5px; }
+  .a-unit { flex:1; text-align:center; }
+  .a-unit span { font-size: 10.5px; padding: 2px 8px; border-radius: 4px; background: var(--bg-tertiary); }
+  .a-price { flex:1; text-align:right; font-size: 12.5px; font-weight:600; }
+  .a-chevron { width:22px; text-align:right; color: var(--text-tertiary); font-size: 12px; }
+
+  .zebra:nth-child(even) { background: color-mix(in srgb, var(--bg-tertiary) 40%, transparent); }
+
+  .cat-flat { display:inline-block; margin-top:2px; font-size:9.5px; padding:1px 6px; border-radius: 4px; background: color-mix(in srgb, var(--accent) 15%, transparent); color: var(--accent); }
+  .cat-color { display:inline-block; margin-top:2px; font-size:9.5px; padding:1px 6px; border-radius: 4px; color: white; }
+</style>
+
+<h2>Refining "A. Refined List" — two details</h2>
+<p class="subtitle">1) Category tag color: one flat accent color for all, or a color per category? 2) Zebra striping: on or off? Each card below combines a pairing so you can compare directly.</p>
+
+<div class="cards">
+  <div class="card" data-choice="flat-zebra" onclick="toggleSelect(this)">
+    <div class="card-body" style="padding:0">
+      <div class="plist-mock">
+        <div class="plist-search">🔍 cari barang...</div>
+        <div class="plist-head"><span>BARANG</span><span>SATUAN</span><span>HARGA</span></div>
+        <div class="a-row zebra"><div class="a-name"><b>Indomie Goreng</b><br><span class="cat-flat">Mie Instan</span> <small>Reguler</small></div><div class="a-unit"><span>pcs</span></div><div class="a-price">3.500</div><div class="a-chevron">›</div></div>
+        <div class="a-row zebra"><div class="a-name"><b>Aqua Botol 600ml</b><br><span class="cat-flat">Minuman</span> <small>600ml</small></div><div class="a-unit"><span>btl</span></div><div class="a-price">4.000</div><div class="a-chevron">›</div></div>
+        <div class="a-row zebra"><div class="a-name"><b>Rokok Sampoerna</b><br><span class="cat-flat">Rokok</span> <small>Isi 12</small></div><div class="a-unit"><span>bks</span></div><div class="a-price">28.000</div><div class="a-chevron">›</div></div>
+        <div class="a-row zebra"><div class="a-name"><b>Beras 5kg</b><br><span class="cat-flat">Sembako</span> <small>5kg</small></div><div class="a-unit"><span>krg</span></div><div class="a-price">65.000</div><div class="a-chevron">›</div></div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>Flat accent tag + zebra striping</h3>
+      <p>One consistent brand-color tag for every category. Calmer, matches the rest of the app's single accent color. Zebra rows help the eye track across long lists.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="color-nozebra" onclick="toggleSelect(this)">
+    <div class="card-body" style="padding:0">
+      <div class="plist-mock">
+        <div class="plist-search">🔍 cari barang...</div>
+        <div class="plist-head"><span>BARANG</span><span>SATUAN</span><span>HARGA</span></div>
+        <div class="a-row"><div class="a-name"><b>Indomie Goreng</b><br><span class="cat-color" style="background:#e8734a">Mie Instan</span> <small>Reguler</small></div><div class="a-unit"><span>pcs</span></div><div class="a-price">3.500</div><div class="a-chevron">›</div></div>
+        <div class="a-row"><div class="a-name"><b>Aqua Botol 600ml</b><br><span class="cat-color" style="background:#4a9be8">Minuman</span> <small>600ml</small></div><div class="a-unit"><span>btl</span></div><div class="a-price">4.000</div><div class="a-chevron">›</div></div>
+        <div class="a-row"><div class="a-name"><b>Rokok Sampoerna</b><br><span class="cat-color" style="background:#8a4ae8">Rokok</span> <small>Isi 12</small></div><div class="a-unit"><span>bks</span></div><div class="a-price">28.000</div><div class="a-chevron">›</div></div>
+        <div class="a-row"><div class="a-name"><b>Beras 5kg</b><br><span class="cat-color" style="background:#4ae89b">Sembako</span> <small>5kg</small></div><div class="a-unit"><span>krg</span></div><div class="a-price">65.000</div><div class="a-chevron">›</div></div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>Per-category color tag, no zebra</h3>
+      <p>Each category gets its own tag color, making it easy to visually group/scan by category at a glance. No zebra striping — relies on the divider lines + color variety for row separation instead.</p>
+    </div>
+  </div>
+</div>
+
+<p class="subtitle" style="margin-top:1.5rem">Click a card, or mix-and-match by telling me in the terminal (e.g. "per-category color but keep zebra too").</p>

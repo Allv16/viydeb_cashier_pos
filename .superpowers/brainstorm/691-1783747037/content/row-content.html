@@ -1,0 +1,66 @@
+<style>
+  .plist-mock { font-family: system-ui, -apple-system, sans-serif; background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  .plist-search { margin: 12px; padding: 8px 12px; background: var(--bg-primary); border: 1px solid var(--border); border-radius: 20px; font-size: 12px; color: var(--text-tertiary); }
+  .plist-head { display:flex; padding: 4px 16px; background: color-mix(in srgb, var(--accent) 8%, transparent); font-size: 10px; letter-spacing: .05em; color: var(--text-secondary); font-weight:600; }
+  .plist-head span:nth-child(1){flex:3} .plist-head span:nth-child(2){flex:1;text-align:center} .plist-head span:nth-child(3){flex:1;text-align:right}
+
+  .a-row { display:flex; align-items:center; padding: 10px 16px; border-bottom: 1px solid var(--border); }
+  .a-row:nth-child(even) { background: color-mix(in srgb, var(--bg-tertiary) 40%, transparent); }
+  .a-name { flex:3; }
+  .a-name b { display:block; font-size: 13.5px; }
+  .a-meta { display:flex; align-items:center; gap: 6px; margin-top: 3px; }
+  .a-sku { font-size: 9.5px; color: var(--text-tertiary); font-variant-numeric: tabular-nums; }
+  .a-cat { display:inline-block; font-size:9.5px; padding:1px 6px; border-radius: 4px; background: color-mix(in srgb, var(--accent) 15%, transparent); color: var(--accent); }
+  .a-size { font-size: 9.5px; color: var(--text-secondary); }
+  .a-unit { flex:1; text-align:center; }
+  .a-unit span { font-size: 10.5px; padding: 2px 8px; border-radius: 4px; background: var(--bg-tertiary); }
+  .a-price { flex:1; text-align:right; font-size: 12.5px; font-weight:600; }
+  .a-price-tier { flex:1; text-align:right; font-size: 10.5px; line-height:1.5; }
+  .a-chevron { width:22px; text-align:right; color: var(--text-tertiary); font-size: 12px; }
+</style>
+
+<h2>Row content: name + compact SKU/category/size line</h2>
+<p class="subtitle">Line 1: product name (what cashiers search/scan by). Line 2: SKU (muted, for return matching) &middot; category chip &middot; size &mdash; all secondary, smaller, out of the way. Price column on the right, including a multi-tier example (Indomie has volume pricing) so you can see how it reads next to this row style.</p>
+
+<div class="plist-mock" style="max-width:560px">
+  <div class="plist-search">🔍 cari barang...</div>
+  <div class="plist-head"><span>BARANG</span><span>SATUAN</span><span>HARGA</span></div>
+  <div class="a-row">
+    <div class="a-name"><b>Indomie Goreng</b>
+      <div class="a-meta"><span class="a-sku">IDG-001</span><span class="a-cat">Mie Instan</span><span class="a-size">Reguler</span></div>
+    </div>
+    <div class="a-unit"><span>pcs</span></div>
+    <div class="a-price-tier">
+      <div>①&nbsp; 3.500</div>
+      <div>③&nbsp; 3.200</div>
+    </div>
+    <div class="a-chevron">›</div>
+  </div>
+  <div class="a-row">
+    <div class="a-name"><b>Aqua Botol 600ml</b>
+      <div class="a-meta"><span class="a-sku">AQB-600</span><span class="a-cat">Minuman</span><span class="a-size">600ml</span></div>
+    </div>
+    <div class="a-unit"><span>btl</span></div>
+    <div class="a-price">4.000</div>
+    <div class="a-chevron">›</div>
+  </div>
+  <div class="a-row">
+    <div class="a-name"><b>Rokok Sampoerna</b>
+      <div class="a-meta"><span class="a-sku">RKS-012</span><span class="a-cat">Rokok</span><span class="a-size">Isi 12</span></div>
+    </div>
+    <div class="a-unit"><span>bks</span></div>
+    <div class="a-price">28.000</div>
+    <div class="a-chevron">›</div>
+  </div>
+</div>
+
+<div class="options" style="margin-top:1.5rem">
+  <div class="option" data-choice="good" onclick="toggleSelect(this)">
+    <div class="letter">✓</div>
+    <div class="content"><h3>This works</h3><p>Name primary, SKU/category/size secondary, price on the right — proceed with this.</p></div>
+  </div>
+  <div class="option" data-choice="tweak" onclick="toggleSelect(this)">
+    <div class="letter">✎</div>
+    <div class="content"><h3>Close, but needs a tweak</h3><p>Tell me what to adjust in the terminal (e.g. reorder SKU/category/size, hide SKU unless in return context, etc).</p></div>
+  </div>
+</div>

@@ -1,0 +1,54 @@
+<style>
+  .plist-mock { font-family: system-ui, -apple-system, sans-serif; background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; max-width: 480px; }
+  .a-row { display:flex; align-items:center; padding: 10px 16px; border-bottom: 1px solid var(--border); }
+  .a-row:nth-child(even) { background: color-mix(in srgb, var(--bg-tertiary) 40%, transparent); }
+  .a-name { flex:3; min-width:0; }
+  .a-name b { display:block; font-size: 13.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .a-meta { display:flex; align-items:center; gap: 6px; margin-top: 3px; min-width:0; }
+  .a-sku { font-size: 9.5px; color: var(--text-tertiary); font-variant-numeric: tabular-nums; flex-shrink:0; }
+  .a-cat { font-size:9.5px; padding:1px 6px; border-radius: 4px; background: color-mix(in srgb, var(--accent) 15%, transparent); color: var(--accent); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0; flex-shrink:1; }
+  .a-size { font-size: 9.5px; color: var(--text-secondary); flex-shrink:0; }
+  .a-unit { flex:1; text-align:center; }
+  .a-unit span { font-size: 10.5px; padding: 2px 8px; border-radius: 4px; background: var(--bg-tertiary); }
+  .a-price { flex:1; text-align:right; font-size: 12.5px; font-weight:600; }
+  .a-chevron { width:22px; text-align:right; color: var(--text-tertiary); font-size: 12px; }
+</style>
+
+<h2>Overflow handling for long names/categories</h2>
+<p class="subtitle">Both lines are capped to a single line with ellipsis truncation. Between SKU / category / size on the meta line, the <b>category chip shrinks first</b> (it varies most and matters least at a glance) &mdash; SKU and size keep their natural width since they're short, fixed-format strings. This keeps every row exactly the same height, so the zebra striping and scroll stay clean no matter how long the text is.</p>
+
+<div class="plist-mock">
+  <div class="a-row">
+    <div class="a-name"><b>Susu Formula Bayi Pertumbuhan Tahap 2</b>
+      <div class="a-meta"><span class="a-sku">SFB-204</span><span class="a-cat">Perlengkapan Mandi &amp; Perawatan Bayi</span><span class="a-size">800gr</span></div>
+    </div>
+    <div class="a-unit"><span>klng</span></div>
+    <div class="a-price">85.000</div>
+    <div class="a-chevron">›</div>
+  </div>
+  <div class="a-row">
+    <div class="a-name"><b>Indomie Goreng</b>
+      <div class="a-meta"><span class="a-sku">IDG-001</span><span class="a-cat">Mie Instan</span><span class="a-size">Reguler</span></div>
+    </div>
+    <div class="a-unit"><span>pcs</span></div>
+    <div class="a-price">3.500</div>
+    <div class="a-chevron">›</div>
+  </div>
+</div>
+
+<p class="subtitle" style="margin-top:1.5rem">Long-press or tap-and-hold on a truncated category chip could show the full text in a tooltip, same pattern the app already uses elsewhere (e.g. the pricing tooltip on the chevron). Good with this approach, or prefer something else (e.g. wrap to a 2nd line instead of truncating)?</p>
+
+<div class="options">
+  <div class="option" data-choice="truncate-tooltip" onclick="toggleSelect(this)">
+    <div class="letter">✓</div>
+    <div class="content"><h3>Truncate + long-press tooltip</h3><p>As shown above. Fixed row height always.</p></div>
+  </div>
+  <div class="option" data-choice="truncate-only" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content"><h3>Just truncate, no tooltip</h3><p>Simpler — full category name isn't critical enough to need a reveal mechanism.</p></div>
+  </div>
+  <div class="option" data-choice="wrap" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content"><h3>Let the meta line wrap instead</h3><p>Row height becomes variable when content is long, but nothing is ever hidden.</p></div>
+  </div>
+</div>
