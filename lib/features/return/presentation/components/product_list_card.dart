@@ -127,7 +127,7 @@ class ProductListCardState extends ConsumerState<ProductListCard> {
           ),
           verticalMarginDefault(),
           Container(
-            color: Theme.of(context).primaryColorLight.withOpacity(.3),
+            color: Theme.of(context).colorScheme.primary.withOpacity(.08),
             padding: const EdgeInsets.symmetric(
               horizontal: PaddingConstants.PADDING_DEFAULT,
               vertical: PaddingConstants.PADDING_XS,
@@ -173,7 +173,7 @@ class ProductListCardState extends ConsumerState<ProductListCard> {
                     );
                   },
                   loading: () => ListView.builder(
-                    itemBuilder: (context, index) => _itemShimmer(context),
+                    itemBuilder: (context, index) => _itemShimmer(context, index),
                   ),
                   data: (response) {
                     // If no error, proceed with the ListView.builder
@@ -196,13 +196,13 @@ class ProductListCardState extends ConsumerState<ProductListCard> {
                             // Handle errors for individual pages
                             return bodyMediumText("Error");
                           },
-                          loading: () => _itemShimmer(context),
+                          loading: () => _itemShimmer(context, index),
                           data: (response) {
                             if (indexInPage >= response.products!.length) {
                               return null; // Skip rendering if the index is out of bounds
                             }
                             final product = response.products![indexInPage];
-                            return _item(context, product);
+                            return _item(context, product, index);
                           },
                         );
                       },
@@ -255,8 +255,9 @@ class ProductListCardState extends ConsumerState<ProductListCard> {
     );
   }
 
-  Widget _item(BuildContext context, Product product) {
+  Widget _item(BuildContext context, Product product, int index) {
     return InkWell(
+      key: ValueKey('product-row-${product.id}'),
       onTap: () => widget.onProductTap(product),
       child: Container(
         padding: const EdgeInsets.symmetric(
@@ -264,6 +265,9 @@ class ProductListCardState extends ConsumerState<ProductListCard> {
           vertical: PaddingConstants.PADDING_SMALL,
         ),
         decoration: BoxDecoration(
+          color: index.isOdd
+              ? Theme.of(context).colorScheme.surfaceContainerHighest.withOpacity(.4)
+              : null,
           border: Border(
             bottom: BorderSide(
               color: Theme.of(context).colorScheme.surfaceContainerHighest,
@@ -291,20 +295,17 @@ class ProductListCardState extends ConsumerState<ProductListCard> {
           priceCol: PricingRulesItem(
             pricingRules: product.variant.pricingRules,
           ),
-          actionButtonCol: Tooltip(
-            message: "1 pcs - 30.000, 3 pcs - 25.000",
-            child: Icon(
-              Icons.arrow_forward_ios_outlined,
-              color: Theme.of(context).colorScheme.onSurface.withOpacity(.3),
-              size: 16,
-            ),
+          actionButtonCol: Icon(
+            Icons.arrow_forward_ios_outlined,
+            color: Theme.of(context).colorScheme.onSurface.withOpacity(.3),
+            size: 16,
           ),
         ),
       ),
     );
   }
 
-  Widget _itemShimmer(BuildContext context) {
+  Widget _itemShimmer(BuildContext context, int index) {
     return Shimmer.fromColors(
       baseColor: Colors.black87,
       highlightColor: Colors.black87.withOpacity(.23),
@@ -314,6 +315,9 @@ class ProductListCardState extends ConsumerState<ProductListCard> {
           vertical: PaddingConstants.PADDING_SMALL,
         ),
         decoration: BoxDecoration(
+          color: index.isOdd
+              ? Theme.of(context).colorScheme.surfaceContainerHighest.withOpacity(.1)
+              : null,
           border: Border(
             bottom: BorderSide(
               color: Theme.of(
