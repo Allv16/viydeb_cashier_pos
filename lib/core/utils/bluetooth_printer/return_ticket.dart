@@ -42,6 +42,12 @@ Future<List<int>> returnTicket(Return returnObj) async {
     ),
   ]);
 
+  //Member
+  bytes += generator.text(
+    "Member: ${returnObj.member?.name ?? "Non Member"}",
+    styles: PosStyles(align: PosAlign.left),
+  );
+
   //horizontal line
   bytes += generator.hr();
 
