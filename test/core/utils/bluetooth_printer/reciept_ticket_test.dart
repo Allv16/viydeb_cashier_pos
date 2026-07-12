@@ -10,12 +10,16 @@ import 'package:viydeb_cashier_pos/features/return/domain/payment_method.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  Reciept buildReciept({Member? member}) {
+  Reciept buildReciept({
+    Member? member,
+    double totalAmount = 10000,
+    double rounding = 0,
+  }) {
     return Reciept(
       transactionId: 't-1',
       invoiceNumber: 'INV-001',
-      totalAmount: 10000,
-      amountPaid: 10000,
+      totalAmount: totalAmount,
+      amountPaid: totalAmount,
       change: 0,
       typedDiscount: 0,
       storeName: 'Toko Contoh',
@@ -33,7 +37,7 @@ void main() {
         ),
       ],
       paymentMethod: PaymentMethod.Cash,
-      rounding: 0,
+      rounding: rounding,
       member: member,
     );
   }
@@ -63,5 +67,18 @@ void main() {
     final text = latin1.decode(bytes, allowInvalid: true);
 
     expect(text.contains('Member: Non Member'), isTrue);
+  });
+
+  test('prints the pre-rounding amount and the rounding on top of the rounded total', () async {
+    final reciept = buildReciept(totalAmount: 4800, rounding: 50);
+
+    final bytes = await recipetTicket(reciept);
+    final text = latin1.decode(bytes, allowInvalid: true);
+
+    expect(text.contains('Total Awal:'), isTrue);
+    expect(text.contains('4.750'), isTrue);
+    expect(text.contains('Pembulatan:'), isTrue);
+    expect(text.contains('50'), isTrue);
+    expect(text.contains('4.800'), isTrue);
   });
 }

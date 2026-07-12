@@ -112,6 +112,34 @@ Future<List<int>> recipetTicket(Reciept reciept) async {
     ]);
   }
 
+  //Total before rounding
+  bytes += generator.row([
+    PosColumn(
+      text: "Total Awal:",
+      width: 8,
+      styles: PosStyles(align: PosAlign.right),
+    ),
+    PosColumn(
+      text: formatDoubleToCurrency(reciept.totalAmount - reciept.rounding),
+      width: 4,
+      styles: PosStyles(align: PosAlign.right),
+    ),
+  ]);
+
+  //Rounding
+  bytes += generator.row([
+    PosColumn(
+      text: "Pembulatan:",
+      width: 8,
+      styles: PosStyles(align: PosAlign.right),
+    ),
+    PosColumn(
+      text: formatDoubleToCurrency(reciept.rounding),
+      width: 4,
+      styles: PosStyles(align: PosAlign.right),
+    ),
+  ]);
+
   //Total
   bytes += generator.row([
     PosColumn(
