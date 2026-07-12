@@ -89,47 +89,49 @@ class OverviewList extends ConsumerWidget {
         horizontalMargin2XS(),
 
         //Expense Overview Card
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(PaddingConstants.PADDING_DEFAULT),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                titleMediumText("Pengeluaran"),
-                bodySmallText(
-                  "Ringkasan dari pengeluaran lain-lain.",
-                  color: Theme.of(
-                    context,
-                  ).colorScheme.secondary.withOpacity(.8),
-                ),
-                verticalMarginDefault(),
-                fetchDashboardSummaryAsync.when(
-                  data: (response) => StatRow(
-                    items: [
-                      StatItem(
-                        value: formartToRupiahWithSpaces(
-                          response.data.expenseSummary.totalExpense,
+        Expanded(
+          child: Card(
+            child: Padding(
+              padding: const EdgeInsets.all(PaddingConstants.PADDING_DEFAULT),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  titleMediumText("Pengeluaran"),
+                  bodySmallText(
+                    "Ringkasan dari pengeluaran lain-lain.",
+                    color: Theme.of(
+                      context,
+                    ).colorScheme.secondary.withOpacity(.8),
+                  ),
+                  verticalMarginDefault(),
+                  fetchDashboardSummaryAsync.when(
+                    data: (response) => StatRow(
+                      items: [
+                        StatItem(
+                          value: formartToRupiahWithSpaces(
+                            response.data.expenseSummary.totalExpense,
+                          ),
+                          label: "Pengeluaran Total",
+                          variant: StatVariant.hero,
                         ),
-                        label: "Pengeluaran Total",
-                        variant: StatVariant.hero,
-                      ),
-                      StatItem(
-                        value: response.data.expenseSummary.expenseCount
-                            .toString(),
-                        label: "Pengeluaran",
-                      ),
-                    ],
+                        StatItem(
+                          value: response.data.expenseSummary.expenseCount
+                              .toString(),
+                          label: "Pengeluaran",
+                        ),
+                      ],
+                    ),
+                    loading: () => Row(
+                      children: [
+                        Expanded(child: StatItemShimmer(valueWidth: 100, labelWidth: 100)),
+                        Expanded(child: StatItemShimmer(valueWidth: 40, labelWidth: 72)),
+                      ],
+                    ),
+                    error: (error, stackTrace) =>
+                        Row(children: [Expanded(child: Text("Error: $error"))]),
                   ),
-                  loading: () => Row(
-                    children: [
-                      Expanded(child: StatItemShimmer(valueWidth: 100, labelWidth: 100)),
-                      Expanded(child: StatItemShimmer(valueWidth: 40, labelWidth: 72)),
-                    ],
-                  ),
-                  error: (error, stackTrace) =>
-                      Row(children: [Expanded(child: Text("Error: $error"))]),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),
