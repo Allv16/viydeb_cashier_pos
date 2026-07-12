@@ -23,6 +23,7 @@ void main() {
       change: 0,
       deficit: 0,
       underpaid: 0,
+      rounding: 0,
       paymentMethod: PaymentMethod.Cash,
       transactionId: 't-1',
       member: member,
