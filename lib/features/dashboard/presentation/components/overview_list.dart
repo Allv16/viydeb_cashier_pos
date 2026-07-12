@@ -1,11 +1,11 @@
 import 'package:viydeb_cashier_pos/common/texts/text_style.dart';
 import 'package:viydeb_cashier_pos/common/widgets/margins/margins.dart';
-import 'package:viydeb_cashier_pos/core/constant/app_color.dart';
 import 'package:viydeb_cashier_pos/core/constant/padding_constant.dart';
 import 'package:viydeb_cashier_pos/core/utils/number_utils.dart';
 import 'package:viydeb_cashier_pos/features/dashboard/data/repository/dashboard_repository.dart';
-import 'package:viydeb_cashier_pos/features/dashboard/presentation/components/overview_item.dart';
-import 'package:viydeb_cashier_pos/features/dashboard/presentation/components/overview_item_shimmer.dart';
+import 'package:viydeb_cashier_pos/features/dashboard/presentation/components/stat_item.dart';
+import 'package:viydeb_cashier_pos/features/dashboard/presentation/components/stat_item_shimmer.dart';
+import 'package:viydeb_cashier_pos/features/dashboard/presentation/components/stat_row.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -34,80 +34,48 @@ class OverviewList extends ConsumerWidget {
                   ),
                   verticalMarginDefault(),
                   fetchDashboardSummaryAsync.when(
-                    data: (dashboardSummary) => Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        OverviewItem(
-                          icon: Icon(
-                            Icons.pie_chart_outline_outlined,
-                            color: Theme.of(context).primaryColor,
-                            size: 28,
-                          ),
-                          iconBackgorundColor: Theme.of(
-                            context,
-                          ).colorScheme.primaryContainer,
-                          subtitle: "Pendapatan Total",
-                          title: formartToRupiahWithSpaces(
+                    data: (dashboardSummary) => StatRow(
+                      items: [
+                        StatItem(
+                          value: formartToRupiahWithSpaces(
                             dashboardSummary.data.transactionSummary.totalSales,
                           ),
+                          label: "Pendapatan Total",
+                          variant: StatVariant.hero,
                         ),
-                        OverviewItem(
-                          icon: Icon(
-                            Icons.money_off_csred_outlined,
-                            color: AppColors.errorSurface,
-                            size: 28,
-                          ),
-                          iconBackgorundColor: AppColors.error,
-                          subtitle: "Diskon Total",
-                          title: formartToRupiahWithSpaces(
+                        StatItem(
+                          value: formartToRupiahWithSpaces(
                             dashboardSummary
                                 .data
                                 .transactionSummary
                                 .totalDiscount,
                           ),
+                          label: "Diskon Total",
+                          variant: StatVariant.negative,
                         ),
-                        OverviewItem(
-                          icon: Icon(
-                            Icons.compare_arrows_outlined,
-                            color: AppColors.success,
-                            size: 28,
-                          ),
-                          iconBackgorundColor: AppColors.success.withOpacity(
-                            .1,
-                          ),
-                          subtitle: "Transaksi",
-                          title: dashboardSummary
+                        StatItem(
+                          value: dashboardSummary
                               .data
                               .transactionSummary
                               .transactionCount
                               .toString(),
+                          label: "Transaksi",
                         ),
-                        OverviewItem(
-                          icon: Icon(
-                            Icons.local_mall_outlined,
-                            color: AppColors.errorSurface,
-                            size: 28,
-                          ),
-                          iconBackgorundColor: AppColors.error.withOpacity(.4),
-                          subtitle: "Barang Terjual",
-                          title: dashboardSummary
+                        StatItem(
+                          value: dashboardSummary
                               .data
                               .transactionSummary
                               .itemSold
                               .toString(),
+                          label: "Barang Terjual",
                         ),
                       ],
                     ),
                     loading: () => Row(
                       children: [
-                        OverviewItemShimmer(
-                          titleWidth: 100,
-                          subtitleWidth: 100,
-                        ),
-                        Expanded(child: Container()),
-                        OverviewItemShimmer(titleWidth: 40, subtitleWidth: 54),
-                        Expanded(child: Container()),
-                        OverviewItemShimmer(titleWidth: 40, subtitleWidth: 82),
+                        Expanded(child: StatItemShimmer(valueWidth: 100, labelWidth: 90)),
+                        Expanded(child: StatItemShimmer(valueWidth: 40, labelWidth: 54)),
+                        Expanded(child: StatItemShimmer(valueWidth: 40, labelWidth: 82)),
                       ],
                     ),
                     error: (error, stackTrace) =>
@@ -136,39 +104,26 @@ class OverviewList extends ConsumerWidget {
                 ),
                 verticalMarginDefault(),
                 fetchDashboardSummaryAsync.when(
-                  data: (response) => Row(
-                    children: [
-                      OverviewItem(
-                        icon: Icon(
-                          Icons.arrow_outward_outlined,
-                          color: AppColors.errorSurface,
-                          size: 28,
-                        ),
-                        iconBackgorundColor: AppColors.error.withOpacity(.4),
-                        subtitle: "Pengeluaran Total",
-                        title: formartToRupiahWithSpaces(
+                  data: (response) => StatRow(
+                    items: [
+                      StatItem(
+                        value: formartToRupiahWithSpaces(
                           response.data.expenseSummary.totalExpense,
                         ),
+                        label: "Pengeluaran Total",
+                        variant: StatVariant.hero,
                       ),
-                      SizedBox(width: 64),
-                      OverviewItem(
-                        icon: Icon(
-                          Icons.assignment_outlined,
-                          color: AppColors.success,
-                          size: 28,
-                        ),
-                        iconBackgorundColor: AppColors.success.withOpacity(.1),
-                        subtitle: "Pengeluaran",
-                        title: response.data.expenseSummary.expenseCount
+                      StatItem(
+                        value: response.data.expenseSummary.expenseCount
                             .toString(),
+                        label: "Pengeluaran",
                       ),
                     ],
                   ),
                   loading: () => Row(
                     children: [
-                      OverviewItemShimmer(titleWidth: 100, subtitleWidth: 100),
-                      SizedBox(width: 64),
-                      OverviewItemShimmer(titleWidth: 40, subtitleWidth: 72),
+                      Expanded(child: StatItemShimmer(valueWidth: 100, labelWidth: 100)),
+                      Expanded(child: StatItemShimmer(valueWidth: 40, labelWidth: 72)),
                     ],
                   ),
                   error: (error, stackTrace) =>
