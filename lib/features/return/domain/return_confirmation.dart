@@ -19,6 +19,7 @@ abstract class ReturnConfirmation with _$ReturnConfirmation {
     @JsonKey(name: "discount") required double shopDiscount,
     @JsonKey(name: "deficit") required double deficit,
     @JsonKey(name: "underpaid") required double underpaid,
+    @JsonKey(name: "rounding") required double rounding,
   }) = _ReturnConfirmation;
 
   int sumOfReturnedQuantity() {

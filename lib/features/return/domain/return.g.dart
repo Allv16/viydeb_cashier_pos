@@ -25,6 +25,7 @@ _Return _$ReturnFromJson(Map<String, dynamic> json) => _Return(
   change: (json['change'] as num).toDouble(),
   deficit: (json['deficit'] as num).toDouble(),
   underpaid: (json['underpaid'] as num).toDouble(),
+  rounding: (json['rounding'] as num).toDouble(),
   paymentMethod: $enumDecode(_$PaymentMethodEnumMap, json['payment_method']),
   transactionId: json['transaction_id'] as String,
   member: json['member'] == null
@@ -45,6 +46,7 @@ Map<String, dynamic> _$ReturnToJson(_Return instance) => <String, dynamic>{
   'change': instance.change,
   'deficit': instance.deficit,
   'underpaid': instance.underpaid,
+  'rounding': instance.rounding,
   'payment_method': _$PaymentMethodEnumMap[instance.paymentMethod]!,
   'transaction_id': instance.transactionId,
   'member': instance.member?.toJson(),

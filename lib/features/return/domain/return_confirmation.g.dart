@@ -24,6 +24,7 @@ _ReturnConfirmation _$ReturnConfirmationFromJson(Map<String, dynamic> json) =>
       shopDiscount: (json['discount'] as num).toDouble(),
       deficit: (json['deficit'] as num).toDouble(),
       underpaid: (json['underpaid'] as num).toDouble(),
+      rounding: (json['rounding'] as num).toDouble(),
     );
 
 Map<String, dynamic> _$ReturnConfirmationToJson(_ReturnConfirmation instance) =>
@@ -35,4 +36,5 @@ Map<String, dynamic> _$ReturnConfirmationToJson(_ReturnConfirmation instance) =>
       'discount': instance.shopDiscount,
       'deficit': instance.deficit,
       'underpaid': instance.underpaid,
+      'rounding': instance.rounding,
     };

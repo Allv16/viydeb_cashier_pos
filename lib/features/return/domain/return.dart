@@ -25,6 +25,7 @@ abstract class Return with _$Return {
     @JsonKey(name: 'change') required double change,
     @JsonKey(name: 'deficit') required double deficit,
     @JsonKey(name: 'underpaid') required double underpaid,
+    @JsonKey(name: 'rounding') required double rounding,
     @JsonKey(name: 'payment_method') required PaymentMethod paymentMethod,
     @JsonKey(name: 'transaction_id') required String transactionId,
     @JsonKey(name: 'member') Member? member,
