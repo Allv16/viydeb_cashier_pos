@@ -160,6 +160,34 @@ Future<List<int>> returnTicket(Return returnObj) async {
     ]);
   }
 
+  //Underpaid before rounding
+  bytes += generator.row([
+    PosColumn(
+      text: "Kekurangan Awal:",
+      width: 8,
+      styles: PosStyles(align: PosAlign.right),
+    ),
+    PosColumn(
+      text: formatDoubleToCurrency(returnObj.underpaid - returnObj.rounding),
+      width: 4,
+      styles: PosStyles(align: PosAlign.right),
+    ),
+  ]);
+
+  //Rounding
+  bytes += generator.row([
+    PosColumn(
+      text: "Pembulatan:",
+      width: 8,
+      styles: PosStyles(align: PosAlign.right),
+    ),
+    PosColumn(
+      text: formatDoubleToCurrency(returnObj.rounding),
+      width: 4,
+      styles: PosStyles(align: PosAlign.right),
+    ),
+  ]);
+
   //Deficit
   bytes += generator.row([
     PosColumn(
