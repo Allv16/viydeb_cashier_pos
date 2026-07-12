@@ -19,8 +19,9 @@ still isn't tracked.
   nav section — see `lib/core/routing/app_router.dart`)
 - `freezed` / `json_serializable` for immutable models and JSON (de)serialization
 - `dio` for HTTP
-- `envied` for compile-time env vars (`API_URL`, obfuscated in this app — see
-  `lib/env/env.dart`, requires a `.env` file at project root, not committed)
+- `String.fromEnvironment` for compile-time env vars (`API_URL` — see
+  `lib/env/env.dart`); run/build with `--dart-define-from-file=.env` (a `.env` file at
+  project root, not committed) so the value is populated
 - `flutter_secure_storage` + `shared_preferences` for local persistence
 - `print_bluetooth_thermal` + `flutter_esc_pos_utils` for receipt/report printing on
   Bluetooth thermal printers
@@ -54,7 +55,7 @@ Shared code:
 - `lib/core/utils/` — `dio/` (Dio provider/interceptors), `bluetooth_printer/`
   (receipt, return, and daily-report ticket formatting), `shared_preferences/`,
   `states/` (empty/error state widgets)
-- `lib/env/` — `envied`-generated API URL config
+- `lib/env/` — `String.fromEnvironment`-based API URL config
 
 ## Routes
 
@@ -68,13 +69,15 @@ stack.
 
 ```
 flutter pub get
-dart run build_runner build --delete-conflicting-outputs   # regenerate freezed/json/riverpod/envied code
-flutter run
+dart run build_runner build --delete-conflicting-outputs   # regenerate freezed/json/riverpod code
+flutter run --dart-define-from-file=.env
 ```
 
-Any change to a `@freezed`, `@riverpod`, `@JsonSerializable`, or `@Envied` class
-requires re-running `build_runner` to update the matching `.freezed.dart`/`.g.dart`
-file.
+Any change to a `@freezed`, `@riverpod`, or `@JsonSerializable` class requires
+re-running `build_runner` to update the matching `.freezed.dart`/`.g.dart` file.
+`--dart-define-from-file=.env` is required (or `Env.apiUrl` resolves to an empty
+string) since `lib/env/env.dart` reads `API_URL` via `String.fromEnvironment`; VS
+Code launch configs in `.vscode/launch.json` already pass this flag.
 
 ## Conventions
 

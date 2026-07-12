@@ -52,3 +52,6 @@ app.*.map.json
 
 # Local git worktrees for isolated feature work
 .worktrees/
+
+# Scratch verification screenshots/photos, not versioned assets
+docs/artifacts/
