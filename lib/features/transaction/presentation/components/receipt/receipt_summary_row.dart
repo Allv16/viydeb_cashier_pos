@@ -1,4 +1,3 @@
-// lib/features/transaction/presentation/components/receipt/receipt_summary_row.dart
 import 'package:flutter/material.dart';
 import 'package:viydeb_cashier_pos/core/constant/app_color.dart';
 import 'package:viydeb_cashier_pos/core/constant/font_size.dart';

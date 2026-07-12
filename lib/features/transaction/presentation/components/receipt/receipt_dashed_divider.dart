@@ -1,4 +1,3 @@
-// lib/features/transaction/presentation/components/receipt/receipt_dashed_divider.dart
 import 'package:flutter/material.dart';
 
 class ReceiptDashedDivider extends StatelessWidget {

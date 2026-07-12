@@ -1,4 +1,3 @@
-// test/features/transaction/presentation/components/receipt/receipt_card_test.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:viydeb_cashier_pos/core/constant/app_color.dart';

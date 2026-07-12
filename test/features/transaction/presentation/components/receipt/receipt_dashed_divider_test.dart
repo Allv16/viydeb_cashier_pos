@@ -1,4 +1,3 @@
-// test/features/transaction/presentation/components/receipt/receipt_dashed_divider_test.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:viydeb_cashier_pos/features/transaction/presentation/components/receipt/receipt_dashed_divider.dart';
