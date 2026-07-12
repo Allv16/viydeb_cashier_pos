@@ -44,6 +44,12 @@ Future<List<int>> recipetTicket(Reciept reciept) async {
     ),
   ]);
 
+  //Member
+  bytes += generator.text(
+    "Member: ${reciept.member?.name ?? "Non Member"}",
+    styles: PosStyles(align: PosAlign.left),
+  );
+
   //horizontal line
   bytes += generator.hr();
 
