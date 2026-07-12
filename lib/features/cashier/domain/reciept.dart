@@ -1,4 +1,5 @@
 import 'package:viydeb_cashier_pos/features/cashier/domain/reciept_line_items.dart';
+import 'package:viydeb_cashier_pos/features/member/domain/member.dart';
 import 'package:viydeb_cashier_pos/features/return/domain/payment_method.dart';
 import 'package:viydeb_cashier_pos/features/return/domain/return.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
@@ -22,6 +23,7 @@ abstract class Reciept with _$Reciept {
     @JsonKey(name: 'return') Return? returnData,
     @JsonKey(name: 'payment_method') required PaymentMethod paymentMethod,
     @JsonKey(name: 'rounding') required double rounding,
+    @JsonKey(name: 'member') Member? member,
   }) = _Reciept;
 
   factory Reciept.fromJson(Map<String, dynamic> json) =>

@@ -27,6 +27,9 @@ _Return _$ReturnFromJson(Map<String, dynamic> json) => _Return(
   underpaid: (json['underpaid'] as num).toDouble(),
   paymentMethod: $enumDecode(_$PaymentMethodEnumMap, json['payment_method']),
   transactionId: json['transaction_id'] as String,
+  member: json['member'] == null
+      ? null
+      : Member.fromJson(json['member'] as Map<String, dynamic>),
 );
 
 Map<String, dynamic> _$ReturnToJson(_Return instance) => <String, dynamic>{
@@ -44,6 +47,7 @@ Map<String, dynamic> _$ReturnToJson(_Return instance) => <String, dynamic>{
   'underpaid': instance.underpaid,
   'payment_method': _$PaymentMethodEnumMap[instance.paymentMethod]!,
   'transaction_id': instance.transactionId,
+  'member': instance.member?.toJson(),
 };
 
 const _$PaymentMethodEnumMap = {

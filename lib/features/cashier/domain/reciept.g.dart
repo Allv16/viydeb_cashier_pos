@@ -24,6 +24,9 @@ _Reciept _$RecieptFromJson(Map<String, dynamic> json) => _Reciept(
       : Return.fromJson(json['return'] as Map<String, dynamic>),
   paymentMethod: $enumDecode(_$PaymentMethodEnumMap, json['payment_method']),
   rounding: (json['rounding'] as num).toDouble(),
+  member: json['member'] == null
+      ? null
+      : Member.fromJson(json['member'] as Map<String, dynamic>),
 );
 
 Map<String, dynamic> _$RecieptToJson(_Reciept instance) => <String, dynamic>{
@@ -40,6 +43,7 @@ Map<String, dynamic> _$RecieptToJson(_Reciept instance) => <String, dynamic>{
   'return': instance.returnData,
   'payment_method': _$PaymentMethodEnumMap[instance.paymentMethod]!,
   'rounding': instance.rounding,
+  'member': instance.member,
 };
 
 const _$PaymentMethodEnumMap = {

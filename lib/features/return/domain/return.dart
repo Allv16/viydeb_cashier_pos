@@ -1,3 +1,4 @@
+import 'package:viydeb_cashier_pos/features/member/domain/member.dart';
 import 'package:viydeb_cashier_pos/features/return/domain/exchange_item_confirmation.dart';
 import 'package:viydeb_cashier_pos/features/return/domain/payment_method.dart';
 import 'package:viydeb_cashier_pos/features/return/domain/return_line_item_confirmation.dart';
@@ -26,6 +27,7 @@ abstract class Return with _$Return {
     @JsonKey(name: 'underpaid') required double underpaid,
     @JsonKey(name: 'payment_method') required PaymentMethod paymentMethod,
     @JsonKey(name: 'transaction_id') required String transactionId,
+    @JsonKey(name: 'member') Member? member,
   }) = _Return;
 
   factory Return.fromJson(Map<String, dynamic> json) => _$ReturnFromJson(json);
