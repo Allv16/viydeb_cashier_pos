@@ -1,5 +1,4 @@
-import 'dart:math';
-
+import 'package:viydeb_cashier_pos/core/utils/bluetooth_printer/receipt_item_row.dart';
 import 'package:viydeb_cashier_pos/core/utils/date_utils.dart';
 import 'package:viydeb_cashier_pos/core/utils/number_utils.dart';
 import 'package:viydeb_cashier_pos/features/return/domain/payment_method.dart';
@@ -58,18 +57,13 @@ Future<List<int>> returnTicket(Return returnObj) async {
   );
 
   for (var returnLine in returnObj.returnLineItems) {
-    bytes += generator.row([
-      PosColumn(
-        text: formatProductString(
-          code: returnLine.productSku,
-          quantity: returnLine.returnedQuantity,
-          displayName: returnLine.productRecieptName,
-          subtotal: returnLine.priceAtPurchase,
-        ),
-        width: 12,
-        styles: PosStyles(align: PosAlign.left),
-      ),
-    ]);
+    bytes += printItemRow(
+      generator,
+      name: returnLine.productDisplayName,
+      quantity: returnLine.returnedQuantity,
+      unitPrice: returnLine.priceAtPurchase,
+      lineTotal: returnLine.subTotal,
+    );
   }
 
   //Total Return Value
@@ -95,18 +89,13 @@ Future<List<int>> returnTicket(Return returnObj) async {
   );
 
   for (var exchangeLine in returnObj.exchangeItems) {
-    bytes += generator.row([
-      PosColumn(
-        text: formatProductString(
-          code: exchangeLine.productSku,
-          quantity: exchangeLine.quantity,
-          displayName: exchangeLine.productRecieptName,
-          subtotal: exchangeLine.price,
-        ),
-        width: 12,
-        styles: PosStyles(align: PosAlign.left),
-      ),
-    ]);
+    bytes += printItemRow(
+      generator,
+      name: exchangeLine.productDisplayName,
+      quantity: exchangeLine.quantity,
+      unitPrice: exchangeLine.price,
+      lineTotal: exchangeLine.subTotal,
+    );
   }
 
   //Total Return Value
@@ -219,35 +208,4 @@ Future<List<int>> returnTicket(Return returnObj) async {
   bytes += generator.emptyLines(2);
   bytes += generator.drawer();
   return bytes;
-}
-
-// product name and qty join
-String _productNameAndQty(String productName, int quantity) {
-  // Ensure the end index does not exceed the length of the string
-  int endIndex = min(14, productName.length);
-  return " x$quantity ${productName.substring(0, endIndex)}";
-}
-
-String formatProductString({
-  required String code,
-  required int quantity,
-  required String displayName,
-  required double subtotal,
-}) {
-  // Format code to 6 digits (pad with spaces if shorter)
-  final formattedCode = code.padRight(7);
-
-  // Format quantity with 'x' prefix
-  final formattedQuantity = 'x$quantity';
-
-  // Format display name: remove spaces and limit to 12 characters
-  final cleanedName = displayName.replaceAll(' ', '');
-  final formattedName = cleanedName.length <= 13
-      ? cleanedName.padRight(13, ' ')
-      : cleanedName.substring(0, 13);
-
-  // Format subtotal with dot as thousand separator
-  final formattedSubtotal = formatDoubleToCurrency(subtotal);
-
-  return '$formattedCode $formattedQuantity $formattedName $formattedSubtotal';
 }

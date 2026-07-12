@@ -1,3 +1,4 @@
+import 'package:viydeb_cashier_pos/core/utils/bluetooth_printer/receipt_item_row.dart';
 import 'package:viydeb_cashier_pos/core/utils/date_utils.dart';
 import 'package:viydeb_cashier_pos/core/utils/number_utils.dart';
 import 'package:viydeb_cashier_pos/features/cashier/domain/reciept.dart';
@@ -18,7 +19,7 @@ Future<List<int>> recipetTicket(Reciept reciept) async {
 
   //Store Name
   bytes += generator.text(
-    "Pelangi Baby Shop".toUpperCase(),
+    reciept.storeName.toUpperCase(),
     linesAfter: 1,
     styles: PosStyles(
       align: PosAlign.center,
@@ -55,18 +56,13 @@ Future<List<int>> recipetTicket(Reciept reciept) async {
 
   //Sold Items
   for (var lineItems in reciept.lineItems) {
-    bytes += generator.row([
-      PosColumn(
-        text: formatProductString(
-          code: lineItems.productSku,
-          quantity: lineItems.quantity,
-          displayName: lineItems.productRecieptName,
-          subtotal: lineItems.priceAtPurchase,
-        ),
-        width: 12,
-        styles: PosStyles(align: PosAlign.left),
-      ),
-    ]);
+    bytes += printItemRow(
+      generator,
+      name: lineItems.productDisplayName,
+      quantity: lineItems.quantity,
+      unitPrice: lineItems.priceAtPurchase,
+      lineTotal: lineItems.amount,
+    );
   }
 
   bytes += generator.hr();
@@ -164,28 +160,4 @@ Future<List<int>> recipetTicket(Reciept reciept) async {
   bytes += generator.emptyLines(2);
   bytes += generator.drawer();
   return bytes;
-}
-
-String formatProductString({
-  required String code,
-  required int quantity,
-  required String displayName,
-  required double subtotal,
-}) {
-  // Format code to 6 digits (pad with spaces if shorter)
-  final formattedCode = code.padRight(7);
-
-  // Format quantity with 'x' prefix
-  final formattedQuantity = 'x$quantity';
-
-  // Format display name: remove spaces and limit to 12 characters
-  final cleanedName = displayName.replaceAll(' ', '');
-  final formattedName = cleanedName.length <= 13
-      ? cleanedName.padRight(13, ' ')
-      : cleanedName.substring(0, 13);
-
-  // Format subtotal with dot as thousand separator
-  final formattedSubtotal = formatDoubleToCurrency(subtotal);
-
-  return '$formattedCode $formattedQuantity $formattedName $formattedSubtotal';
 }
