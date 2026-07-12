@@ -107,6 +107,14 @@ class ReturnConfirmationPane extends StatelessWidget {
             ),
           ],
         ),
+        Row(
+          children: [
+            Expanded(child: bodyMediumText("Pembulatan")),
+            bodyMediumText(
+              formartToRupiahWithSpaces(returnConfirmation.rounding),
+            ),
+          ],
+        ),
         verticalMarginSmall(),
         Row(
           children: [
