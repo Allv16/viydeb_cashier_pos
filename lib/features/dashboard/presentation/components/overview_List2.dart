@@ -2,7 +2,6 @@ import 'package:viydeb_cashier_pos/common/texts/text_style.dart';
 import 'package:viydeb_cashier_pos/common/widgets/margins/margins.dart';
 import 'package:viydeb_cashier_pos/common/widgets/progress_indicator/progress_indicator.dart';
 import 'package:viydeb_cashier_pos/common/widgets/shimmers/text_shimmer.dart';
-import 'package:viydeb_cashier_pos/core/constant/app_color.dart';
 import 'package:viydeb_cashier_pos/core/constant/padding_constant.dart';
 import 'package:viydeb_cashier_pos/core/constant/radius_constant.dart';
 import 'package:viydeb_cashier_pos/core/routing/app_router.dart';
@@ -12,8 +11,9 @@ import 'package:viydeb_cashier_pos/core/utils/number_utils.dart';
 import 'package:viydeb_cashier_pos/core/utils/states/empty_state.dart';
 import 'package:viydeb_cashier_pos/features/dashboard/data/repository/dashboard_repository.dart';
 import 'package:viydeb_cashier_pos/features/dashboard/presentation/components/last_transaction_table.dart';
-import 'package:viydeb_cashier_pos/features/dashboard/presentation/components/overview_item.dart';
-import 'package:viydeb_cashier_pos/features/dashboard/presentation/components/overview_item_shimmer.dart';
+import 'package:viydeb_cashier_pos/features/dashboard/presentation/components/stat_item.dart';
+import 'package:viydeb_cashier_pos/features/dashboard/presentation/components/stat_item_shimmer.dart';
+import 'package:viydeb_cashier_pos/features/dashboard/presentation/components/stat_row.dart';
 import 'package:viydeb_cashier_pos/features/dashboard/presentation/components/payment_method_label.dart';
 import 'package:viydeb_cashier_pos/features/dashboard/presentation/components/return_table.dart';
 import 'package:viydeb_cashier_pos/features/dashboard/presentation/components/transaction_table.dart';
@@ -192,28 +192,19 @@ class _Overviewlist2State extends ConsumerState<Overviewlist2> {
                       ),
                       verticalMarginDefault(),
                       fetchDashboardSummaryAsync.when(
-                        data: (response) => Row(
-                          children: [
-                            OverviewItem(
-                              icon: Icon(
-                                Icons.account_balance_wallet_outlined,
-                                color: Theme.of(context).primaryColor,
-                                size: 28,
-                              ),
-                              iconBackgorundColor: Theme.of(
-                                context,
-                              ).colorScheme.primaryContainer,
-                              subtitle: "Kas Bersih",
-                              title: formartToRupiahWithSpaces(
+                        data: (response) => StatRow(
+                          items: [
+                            StatItem(
+                              value: formartToRupiahWithSpaces(
                                 response.data.netIncomeByCash,
                               ),
+                              label: "Kas Bersih",
+                              variant: StatVariant.hero,
                             ),
                           ],
                         ),
-                        loading: () => OverviewItemShimmer(
-                          subtitleWidth: 50,
-                          titleWidth: 100,
-                        ),
+                        loading: () =>
+                            StatItemShimmer(valueWidth: 100, labelWidth: 50),
                         error: (error, stackTrace) => Text(
                           "Error: $error",
                           style: Theme.of(context).textTheme.bodyMedium,
@@ -278,15 +269,8 @@ class _Overviewlist2State extends ConsumerState<Overviewlist2> {
                                           ),
                                         ],
                                       ),
-                                      OutlinedButton.icon(
-                                        style: OutlinedButton.styleFrom(
-                                          side: BorderSide(
-                                            color: Theme.of(
-                                              context,
-                                            ).primaryColor,
-                                          ),
-                                        ),
-                                        label: bodySmallText("Print"),
+                                      IconButton(
+                                        tooltip: "Cetak ulang struk",
                                         onPressed: () => ref
                                             .read(
                                               printerNotifierProvider.notifier,
@@ -295,6 +279,18 @@ class _Overviewlist2State extends ConsumerState<Overviewlist2> {
                                         icon: Icon(
                                           Icons.print_outlined,
                                           size: 20,
+                                        ),
+                                        style: IconButton.styleFrom(
+                                          side: BorderSide(
+                                            color: Theme.of(context)
+                                                .colorScheme
+                                                .surfaceContainerHighest,
+                                          ),
+                                          shape: RoundedRectangleBorder(
+                                            borderRadius: BorderRadius.circular(
+                                              RadiusConstants.RADIUS_XS,
+                                            ),
+                                          ),
                                         ),
                                       ),
                                     ],
@@ -338,53 +334,29 @@ class _Overviewlist2State extends ConsumerState<Overviewlist2> {
                                     ],
                                   ),
                                   verticalMarginXS(),
-                                  Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      OverviewItem(
-                                        icon: Icon(
-                                          Icons.call_received_outlined,
-                                          color: Theme.of(context).primaryColor,
-                                          size: 14,
-                                        ),
-                                        iconBackgorundColor: Theme.of(
-                                          context,
-                                        ).colorScheme.primaryContainer,
-                                        subtitle: "Total Belanja",
-                                        title: formartToRupiahWithSpaces(
+                                  StatRow(
+                                    items: [
+                                      StatItem(
+                                        value: formartToRupiahWithSpaces(
                                           response.data!.totalAmount,
                                         ),
-                                        iconSize: 24,
+                                        label: "Total Belanja",
+                                        variant: StatVariant.hero,
                                       ),
-                                      SizedBox(width: 32),
-                                      OverviewItem(
-                                        icon: Icon(
-                                          Icons.local_mall_outlined,
-                                          color: AppColors.success,
-                                          size: 14,
-                                        ),
-                                        iconBackgorundColor: AppColors.success
-                                            .withOpacity(.1),
-                                        subtitle: "Item",
-                                        title: response.data!.lineItems.length
+                                      StatItem(
+                                        value: response
+                                            .data!
+                                            .lineItems
+                                            .length
                                             .toString(),
-                                        iconSize: 24,
+                                        label: "Item",
                                       ),
-                                      SizedBox(width: 32),
-                                      OverviewItem(
-                                        icon: Icon(
-                                          Icons.local_atm_outlined,
-                                          color: AppColors.errorSurface,
-                                          size: 14,
-                                        ),
-                                        iconBackgorundColor: AppColors.error
-                                            .withOpacity(.4),
-                                        subtitle: "Kembalian",
-                                        title: formartToRupiahWithSpaces(
+                                      StatItem(
+                                        value: formartToRupiahWithSpaces(
                                           response.data!.change,
                                         ),
-                                        iconSize: 24,
+                                        label: "Kembalian",
+                                        variant: StatVariant.negative,
                                       ),
                                     ],
                                   ),
@@ -426,53 +398,29 @@ class _Overviewlist2State extends ConsumerState<Overviewlist2> {
                             children: [
                               titleMediumText("Daftar Retur"),
                               verticalMarginDefault(),
-                              Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  OverviewItem(
-                                    icon: Icon(
-                                      Icons.local_mall_outlined,
-                                      size: 14,
-                                      color: Theme.of(context).primaryColor,
-                                    ),
-                                    iconSize: 24,
-                                    iconBackgorundColor: Theme.of(
-                                      context,
-                                    ).colorScheme.primaryContainer,
-                                    title: formartToRupiahWithSpaces(
+                              StatRow(
+                                items: [
+                                  StatItem(
+                                    value: formartToRupiahWithSpaces(
                                       summary.data.returnSummary.totalUnderpaid,
                                     ),
-                                    subtitle: "Total Kekurangan",
+                                    label: "Total Kekurangan",
+                                    variant: StatVariant.hero,
                                   ),
-                                  OverviewItem(
-                                    icon: Icon(
-                                      Icons.money_off_csred_outlined,
-                                      size: 14,
-                                      color: AppColors.errorSurface,
-                                    ),
-                                    iconSize: 24,
-                                    iconBackgorundColor: AppColors.error,
-                                    title: formartToRupiahWithSpaces(
+                                  StatItem(
+                                    value: formartToRupiahWithSpaces(
                                       summary.data.returnSummary.totalDiscount,
                                     ),
-                                    subtitle: "Total Diskon",
+                                    label: "Total Diskon",
+                                    variant: StatVariant.negative,
                                   ),
-                                  OverviewItem(
-                                    icon: Icon(
-                                      Icons.compare_arrows_outlined,
-                                      size: 14,
-                                      color: AppColors.success,
-                                    ),
-                                    iconSize: 24,
-                                    iconBackgorundColor: AppColors.success
-                                        .withOpacity(.1),
-                                    title: summary
+                                  StatItem(
+                                    value: summary
                                         .data
                                         .returnSummary
                                         .returnCount
                                         .toString(),
-                                    subtitle: "Retur",
+                                    label: "Retur",
                                   ),
                                 ],
                               ),
@@ -525,22 +473,14 @@ class _Overviewlist2State extends ConsumerState<Overviewlist2> {
                 verticalMarginXS(),
                 Row(
                   children: [
-                    OverviewItemShimmer(
-                      titleWidth: 110,
-                      subtitleWidth: 60,
-                      iconSize: 24,
+                    Expanded(
+                      child: StatItemShimmer(valueWidth: 110, labelWidth: 60),
                     ),
-                    Expanded(child: Container()),
-                    OverviewItemShimmer(
-                      titleWidth: 32,
-                      subtitleWidth: 54,
-                      iconSize: 24,
+                    Expanded(
+                      child: StatItemShimmer(valueWidth: 32, labelWidth: 54),
                     ),
-                    Expanded(child: Container()),
-                    OverviewItemShimmer(
-                      titleWidth: 76,
-                      subtitleWidth: 60,
-                      iconSize: 24,
+                    Expanded(
+                      child: StatItemShimmer(valueWidth: 76, labelWidth: 60),
                     ),
                   ],
                 ),
@@ -602,9 +542,12 @@ class _Overviewlist2State extends ConsumerState<Overviewlist2> {
                 verticalMarginDefault(),
                 Row(
                   children: [
-                    OverviewItemShimmer(titleWidth: 90, subtitleWidth: 100),
-                    SizedBox(width: 64),
-                    OverviewItemShimmer(titleWidth: 30, subtitleWidth: 50),
+                    Expanded(
+                      child: StatItemShimmer(valueWidth: 90, labelWidth: 100),
+                    ),
+                    Expanded(
+                      child: StatItemShimmer(valueWidth: 30, labelWidth: 50),
+                    ),
                   ],
                 ),
               ],
