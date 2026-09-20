@@ -1,4 +1,5 @@
 import 'package:viydeb_cashier_pos/core/utils/bluetooth_printer/receipt_item_row.dart';
+import 'package:viydeb_cashier_pos/core/utils/bluetooth_printer/shop_identity.dart';
 import 'package:viydeb_cashier_pos/core/utils/date_utils.dart';
 import 'package:viydeb_cashier_pos/core/utils/number_utils.dart';
 import 'package:viydeb_cashier_pos/features/cashier/domain/reciept.dart';
@@ -16,6 +17,12 @@ Future<List<int>> recipetTicket(Reciept reciept) async {
   final generator = Generator(PaperSize.mm58, profile, spaceBetweenRows: 2);
   bytes += generator.setGlobalFont(PosFontType.fontA);
   bytes += generator.reset();
+
+  //Shop Descriptor
+  bytes += generator.text(
+    shopDescriptorLine,
+    styles: PosStyles(align: PosAlign.center),
+  );
 
   //Store Name
   bytes += generator.text(

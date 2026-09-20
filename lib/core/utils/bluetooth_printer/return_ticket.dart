@@ -1,4 +1,5 @@
 import 'package:viydeb_cashier_pos/core/utils/bluetooth_printer/receipt_item_row.dart';
+import 'package:viydeb_cashier_pos/core/utils/bluetooth_printer/shop_identity.dart';
 import 'package:viydeb_cashier_pos/core/utils/date_utils.dart';
 import 'package:viydeb_cashier_pos/core/utils/number_utils.dart';
 import 'package:viydeb_cashier_pos/features/return/domain/payment_method.dart';
@@ -13,9 +14,15 @@ Future<List<int>> returnTicket(Return returnObj) async {
   bytes += generator.setGlobalFont(PosFontType.fontA);
   bytes += generator.reset();
 
+  //Shop Descriptor
+  bytes += generator.text(
+    shopDescriptorLine,
+    styles: PosStyles(align: PosAlign.center),
+  );
+
   //Store Name
   bytes += generator.text(
-    "Pelangi Baby Shop".toUpperCase(),
+    "Utama".toUpperCase(),
     linesAfter: 1,
     styles: PosStyles(
       align: PosAlign.center,

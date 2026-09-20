@@ -17,7 +17,7 @@ Reciept _reciept({
     amountPaid: 400000,
     change: 56000,
     typedDiscount: typedDiscount,
-    storeName: 'Pelangi Baby Shop',
+    storeName: 'Utama',
     transactionDate: DateTime(2026, 7, 12, 10, 41),
     subTotal: 342000,
     lineItems: [
